@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>橫向捲軸射擊手遊</title>
+  <style>
+    /* 重置預設樣式，確保遊戲畫面置中且無多餘邊距 */
+    * { margin: 0; padding: 0; }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- 透過 CDN 引入 Phaser.js 3 -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+  <!-- 遊戲配置常數 -->
+  <script src="src/config.js"></script>
+
+  <!-- 純邏輯工具函式（被其他模組依賴，需最先載入） -->
+  <script src="src/utils.js"></script>
+
+  <!-- 輸入處理器 -->
+  <script src="src/InputHandler.js"></script>
+
+  <!-- 主角戰機（依賴 utils.js） -->
+  <script src="src/Player.js"></script>
+
+  <!-- 子彈物件池（依賴 utils.js） -->
+  <script src="src/BulletPool.js"></script>
+
+  <!-- 敵機生成器（依賴 utils.js） -->
+  <script src="src/EnemySpawner.js"></script>
+
+  <!-- 碰撞系統（依賴 utils.js） -->
+  <script src="src/CollisionSystem.js"></script>
+
+  <!-- 抬頭顯示器（依賴 utils.js） -->
+  <script src="src/HUD.js"></script>
+
+  <!-- 遊戲主場景（依賴所有上述模組） -->
+  <script src="src/GameScene.js"></script>
+
+  <!-- 建立 Phaser.Game 實例並註冊 GameScene -->
+  <script>
+    // 建立 Phaser 遊戲實例
+    // 使用 AUTO 模式：優先 WebGL，不支援時自動降級至 Canvas
+    const game = new Phaser.Game({
+      type: Phaser.AUTO,
+      width: CONFIG.GAME_WIDTH,
+      height: CONFIG.GAME_HEIGHT,
+      backgroundColor: '#1a1a2e',
+      physics: {
+        default: 'arcade',
+        arcade: {
+          debug: false,
+        },
+      },
+      scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.CENTER_BOTH,
+      },
+      scene: [GameScene],
+    });
+  </script>
+</body>
+</html>

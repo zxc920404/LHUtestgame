@@ -1,0 +1,12 @@
+{
+  "name": "side-scrolling-shooter",
+  "version": "1.0.0",
+  "description": "橫向捲軸射擊手遊",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.1",
+    "fast-check": "^4.1.1"
+  }
+}
